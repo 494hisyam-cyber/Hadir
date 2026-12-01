@@ -1,0 +1,5 @@
+{
+  "version": "2.5.0",
+  "apk_url": "https://github.com/niszar-hadir/niszar-rilis/releases/latest/download/Hadir.apk",
+  "notes": "Penyimpanan foto siswa & profil ke Google Drive, serta seluruh data teks & rekap absensi ke Google Apps Script (Spreadsheets)."
+}
