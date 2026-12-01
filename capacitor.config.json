@@ -1,0 +1,7 @@
+{
+  "appId": "com.niszar.presensi",
+  "appName": "Hadir",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
