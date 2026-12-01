@@ -1,0 +1,35 @@
+name: Buat Kunci Tanda Tangan (sekali saja)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kunci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Buat keystore
+        run: |
+          PASS=$(openssl rand -hex 12)
+          keytool -genkeypair -keystore niszar.keystore -alias niszar \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=NISZAR, O=NISZAR, C=ID"
+          base64 -w0 niszar.keystore > keystore_base64.txt
+          printf "KEYSTORE_PASSWORD=%s\nKEY_PASSWORD=%s\nKEY_ALIAS=niszar\n" "$PASS" "$PASS" > info.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kunci-niszar
+          path: |
+            niszar.keystore
+            keystore_base64.txt
+            info.txt
+          retention-days: 3
